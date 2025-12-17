@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ระบบจองห้องพัก</title>
+<style>
+body{font-family:sans-serif;background:#f5f5f5;margin:0;padding:0}
+.container{max-width:600px;margin:auto;background:#fff;padding:20px;border-radius:8px;box-shadow:0 0 10px rgba(0,0,0,.1)}
+h1{text-align:center}
+label{display:block;margin-top:10px}
+input,select,button{width:100%;padding:8px;margin-top:5px}
+button{background:#4CAF50;color:#fff;border:none;border-radius:4px;cursor:pointer}
+button:hover{background:#43a047}
+.links a{display:block;margin-top:10px;text-align:center;color:#2196f3;text-decoration:none}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>จองห้องพัก</h1>
+
+<label>ชื่อผู้จอง</label>
+<input type="text" id="name" />
+
+<label>เบอร์โทร</label>
+<input type="tel" id="phone" />
+
+<label>เลือกห้อง</label>
+<select id="room">
+<option value="ห้องพัดลม">ห้องพัดลม</option>
+<option value="ห้องแอร์">ห้องแอร์</option>
+</select>
+
+<label>วันที่เข้าพัก</label>
+<input type="date" id="date" />
+
+<button onclick="bookRoom()">ยืนยันการจอง</button>
+
+<div class="links">
+<a href="https://maps.google.com" target="_blank">📍 แผนที่ Google Maps</a>
+<a href="https://line.me/R/ti/p/@yourline" target="_blank">💬 ติดต่อ LINE OA</a>
+</div>
+</div>
+
+<script>
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbyRCiq5DWfCPN1dJ8hGzIaYxatAraKpoes8TjThDy555rPQi6NY1Xw-ctQ4QM4_fmew/exec';
+
+function bookRoom(){
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+  const room = document.getElementById('room').value;
+  const date = document.getElementById('date').value;
+
+  if(!name || !phone || !date){
+    alert('กรุณากรอกข้อมูลให้ครบ');
+    return;
+  }
+
+  fetch(GAS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: name,
+      phone: phone,
+      room: room,
+      checkin: date
+    })
+  })
+  .then(res => res.text())   // ✅ แก้แค่ตรงนี้
+  .then(() => {
+    alert(
+      'จองสำเร็จ ✅\n\n' +
+      'ชื่อ: ' + name + '\n' +
+      'เบอร์: ' + phone + '\n' +
+      'ห้อง: ' + room + '\n' +
+      'วันที่: ' + date
+    );
+  })
+  .catch(() => {
+    alert('❌ ส่งข้อมูลไม่สำเร็จ');
+  });
+}
+</script>
+
+</body>
+</html>
+
